@@ -1,0 +1,1055 @@
+/* ==========================================================================
+   layout.css · Global chrome, section frames & responsive composition
+   ========================================================================== */
+
+.site-chrome {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--chrome-height);
+  padding-inline: var(--page-gutter);
+  pointer-events: none;
+  color: var(--color-ink-soft);
+}
+
+.site-chrome__signature,
+.site-chrome__folio {
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.site-chrome__signature span {
+  margin-inline: 0.35em;
+  color: var(--color-rose-dusty);
+}
+
+.site-chrome__folio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.site-chrome__folio-current {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.site-chrome__folio-rule {
+  width: 2.2rem;
+  height: 1px;
+  background: var(--color-line);
+}
+
+.section {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+}
+
+/* --- Section 01 · Welcome ------------------------------------------------ */
+
+.section--welcome {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  min-height: 100vh;
+  padding: calc(var(--chrome-height) + 2rem) var(--page-gutter) 5.5rem;
+  overflow: hidden;
+  background:
+    linear-gradient(165deg, var(--color-ivory) 0%, var(--color-blush-light) 44%, var(--color-blush) 100%);
+  transition: opacity var(--duration-slow) var(--ease-silk),
+              transform var(--duration-slow) var(--ease-silk);
+}
+
+.page[data-experience-state="entering"] .section--welcome {
+  opacity: 0;
+  transform: scale(1.025);
+  pointer-events: none;
+}
+
+.page[data-experience-state="reel"] .section--welcome {
+  display: none;
+}
+
+.welcome__glow {
+  position: absolute;
+  top: -22%;
+  right: -14%;
+  width: min(78vw, 60rem);
+  aspect-ratio: 1;
+  z-index: -2;
+  background: radial-gradient(circle,
+    rgba(255, 249, 244, 0.92) 0%,
+    rgba(255, 249, 244, 0.45) 34%,
+    rgba(232, 223, 240, 0.18) 62%,
+    transparent 74%);
+  filter: blur(6px);
+}
+
+.welcome__horizon {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -14%;
+  height: 34%;
+  z-index: -2;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(232, 223, 240, 0.26) 48%,
+    rgba(217, 155, 181, 0.16) 100%);
+  transform: rotate(-3deg);
+}
+
+.welcome__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 58rem);
+  text-align: center;
+}
+
+.welcome__overline {
+  margin-bottom: clamp(1.4rem, 3.2vh, 2.4rem);
+  color: var(--color-ink-soft);
+  font-size: clamp(0.58rem, 1.1vw, 0.7rem);
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.welcome__overline-dot {
+  margin-inline: 0.55em;
+  color: var(--color-rose-dusty);
+}
+
+.welcome__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.55rem, 6.4vw, 5.5rem);
+  font-weight: 300;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  color: var(--color-ink);
+}
+
+.welcome__title em {
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-weight: 400;
+  color: #A65E80;
+}
+
+.welcome__stroke {
+  display: block;
+  width: clamp(4.5rem, 12vw, 8.5rem);
+  height: 1px;
+  margin-block: clamp(1.8rem, 4vh, 2.8rem) clamp(1.8rem, 4vh, 2.7rem);
+  background: linear-gradient(90deg, transparent, var(--color-rose-dusty), transparent);
+  transform-origin: center;
+}
+
+.welcome__action {
+  position: relative;
+  z-index: 3;
+}
+
+.welcome__footnote {
+  position: absolute;
+  bottom: clamp(1.9rem, 4.5vh, 3rem);
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  color: var(--color-ink-soft);
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  font-style: italic;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transition: bottom var(--duration-medium) var(--ease-silk);
+}
+
+/* Passacaglia 3/4 hairline motif */
+.welcome__staff {
+  position: absolute;
+  top: 50%;
+  left: clamp(1rem, 5vw, 4rem);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: clamp(3.5rem, 9vw, 7.5rem);
+  transform: translateY(-50%);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.welcome__staff-line {
+  display: block;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--color-line), transparent);
+}
+
+.welcome__staff-line:nth-child(2) {
+  width: 78%;
+}
+
+.welcome__staff-line:nth-child(3) {
+  width: 55%;
+}
+
+.welcome__staff-notes {
+  position: absolute;
+  left: 18%;
+  bottom: -1.5rem;
+  display: flex;
+  gap: 0.65rem;
+}
+
+.welcome__staff-notes i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-rose-dusty);
+}
+
+.welcome__staff-notes i:nth-child(2) { opacity: 0.7; }
+.welcome__staff-notes i:nth-child(3) { opacity: 0.4; }
+
+@media (max-width: 768px) {
+  .welcome__staff {
+    top: auto;
+    bottom: 4.5rem;
+    left: var(--page-gutter);
+    width: 4.5rem;
+    transform: none;
+    opacity: 0.45;
+  }
+
+  .welcome__staff-notes {
+    display: none;
+  }
+
+  .welcome__footnote {
+    bottom: 2rem;
+  }
+
+  .page:not([data-experience-state="closed"]) .welcome__footnote {
+    bottom: 6.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .welcome__staff {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .site-chrome__signature,
+  .site-chrome__folio {
+    font-size: 0.54rem;
+    letter-spacing: 0.2em;
+  }
+
+  .site-chrome__folio-rule {
+    width: 1.2rem;
+  }
+}
+
+/* --- Section 02 · Celebration -------------------------------------------- */
+
+.section--celebration {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  min-height: 100vh;
+  padding: clamp(6rem, 12vh, 9rem) var(--page-gutter) clamp(7rem, 14vh, 10rem);
+  overflow: hidden;
+  background: linear-gradient(180deg,
+    var(--color-blush) 0%,
+    var(--color-blush-light) 16%,
+    var(--color-ivory) 46%,
+    var(--color-ivory) 100%);
+}
+
+.celebration__halo {
+  position: absolute;
+  top: -12%;
+  right: -18%;
+  width: min(74vw, 52rem);
+  aspect-ratio: 1;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(217, 155, 181, 0.24) 0%,
+    rgba(232, 223, 240, 0.2) 45%,
+    transparent 72%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.celebration__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 64rem);
+  text-align: center;
+}
+
+.celebration__overline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: clamp(2.2rem, 5vh, 3.6rem);
+  color: var(--color-ink-soft);
+  font-size: clamp(0.58rem, 1.1vw, 0.68rem);
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.celebration__separator {
+  color: var(--color-rose-dusty);
+}
+
+.celebration__intro {
+  margin-bottom: clamp(1.1rem, 2.5vh, 1.8rem);
+  color: var(--color-ink-soft);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+.celebration__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 8.2vw, 7.2rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  color: var(--color-ink);
+}
+
+.celebration__title em {
+  display: inline-block;
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-weight: 400;
+  color: #A65E80;
+}
+
+.celebration__flourish {
+  display: block;
+  width: clamp(6rem, 17vw, 12rem);
+  height: 1px;
+  margin-block: clamp(2rem, 4.5vh, 3.2rem) clamp(1.5rem, 3.2vh, 2.4rem);
+  background: linear-gradient(90deg, transparent, var(--color-rose-dusty) 30%, var(--color-rose-dusty) 70%, transparent);
+  transform-origin: center;
+}
+
+.celebration__subtitle {
+  color: var(--color-ink);
+  font-size: clamp(0.66rem, 1.25vw, 0.78rem);
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.celebration__subtitle span {
+  margin-left: 0.3em;
+  font-size: 1.2em;
+  color: #A65E80;
+}
+
+@media (max-width: 480px) {
+  .celebration__overline {
+    letter-spacing: 0.22em;
+  }
+
+  .celebration__intro {
+    font-size: clamp(1.35rem, 6vw, 1.8rem);
+  }
+
+  .celebration__title {
+    font-size: clamp(2.7rem, 12vw, 4rem);
+  }
+
+  .celebration__subtitle {
+    letter-spacing: 0.18em;
+  }
+}
+
+/* --- Section 03 · Her universe ------------------------------------------- */
+
+.section--universe {
+  display: grid;
+  place-items: center;
+  padding: clamp(8rem, 16vh, 12rem) var(--page-gutter);
+  overflow: hidden;
+  background: linear-gradient(180deg,
+    var(--color-ivory) 0%,
+    var(--color-blush-light) 46%,
+    var(--color-lavender) 82%,
+    var(--color-blush-light) 100%);
+}
+
+.universe__halo {
+  position: absolute;
+  top: 18%;
+  left: -16%;
+  width: min(64vw, 46rem);
+  aspect-ratio: 1;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(255, 249, 244, 0.78) 0%,
+    rgba(217, 155, 181, 0.14) 48%,
+    transparent 72%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.universe__spine {
+  position: absolute;
+  top: 12%;
+  bottom: 12%;
+  left: 50%;
+  width: 1px;
+  z-index: 0;
+  background: linear-gradient(180deg,
+    transparent,
+    var(--color-line) 18%,
+    var(--color-line) 82%,
+    transparent);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.universe__spine i {
+  position: absolute;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--color-rose-dusty);
+}
+
+.universe__spine i:nth-child(1) { top: 12%; }
+.universe__spine i:nth-child(2) { top: 37%; }
+.universe__spine i:nth-child(3) { top: 62%; }
+.universe__spine i:nth-child(4) { top: 87%; }
+
+.universe__constellation {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8rem, 18vh, 13rem);
+  width: min(100%, 76rem);
+}
+
+.universe__item {
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.universe__item--reverse {
+  flex-direction: row-reverse;
+}
+
+.universe__figure {
+  flex: 0 1 40%;
+  max-width: 21rem;
+}
+
+.universe__art {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.universe__copy {
+  flex: 1 1 48%;
+  max-width: 27rem;
+}
+
+.universe__label {
+  margin-bottom: clamp(0.9rem, 2vh, 1.5rem);
+  color: var(--color-ink-soft);
+  font-size: clamp(0.58rem, 1vw, 0.68rem);
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.universe__label span {
+  margin-right: 0.35rem;
+  color: #A65E80;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.universe__phrase {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.1vw, 2.7rem);
+  font-weight: 300;
+  letter-spacing: -0.005em;
+  line-height: 1.26;
+}
+
+.universe__phrase em {
+  color: #A65E80;
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-weight: 400;
+}
+
+@media (max-width: 768px) {
+  .universe__spine {
+    display: none;
+  }
+
+  .universe__constellation {
+    gap: clamp(5.5rem, 13vh, 8rem);
+  }
+
+  .universe__item,
+  .universe__item--reverse {
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(1.2rem, 3vh, 2rem);
+    text-align: center;
+  }
+
+  .universe__figure {
+    flex: 0 0 auto;
+    width: min(68%, 15rem);
+  }
+
+  .universe__copy {
+    flex: 0 0 auto;
+    max-width: 26rem;
+  }
+
+  .universe__phrase {
+    font-size: clamp(1.55rem, 6.4vw, 2.1rem);
+  }
+}
+
+/* --- Section 04 · A special letter --------------------------------------- */
+
+.section--letter {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  min-height: 100vh;
+  padding: clamp(7rem, 14vh, 10rem) var(--page-gutter) clamp(6rem, 12vh, 9rem);
+  overflow: hidden;
+  background: linear-gradient(180deg,
+    var(--color-blush-light) 0%,
+    var(--color-ivory) 32%,
+    var(--color-ivory) 78%,
+    var(--color-blush-light) 100%);
+  transition: padding-top 1100ms var(--ease-silk);
+}
+
+.section--letter.is-open {
+  padding-top: clamp(17rem, 43vh, 23rem);
+}
+
+.letter__stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2rem, 5vh, 3.2rem);
+  width: min(100%, 40rem);
+}
+
+.letter__envelope {
+  position: relative;
+  width: min(100%, 36rem);
+  height: clamp(10.5rem, 26vw, 16rem);
+  perspective: 1200px;
+}
+
+.letter__paper {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 6%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(0.7rem, 1.8vh, 1.1rem);
+  min-height: clamp(19rem, 46vw, 26rem);
+  padding: clamp(1.7rem, 4.5vw, 3rem);
+  border: 1px solid var(--color-line-soft);
+  background: var(--color-ivory);
+  box-shadow: 0 18px 54px rgba(92, 59, 74, 0.09);
+  text-align: center;
+}
+
+.letter__salutation {
+  color: var(--color-ink-soft);
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  font-style: italic;
+  font-weight: 300;
+}
+
+.letter__body {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.7vw, 1.95rem);
+  font-weight: 300;
+  line-height: 1.38;
+}
+
+.letter__closing {
+  margin-top: 0.3rem;
+  color: #A65E80;
+  font-family: var(--font-quote);
+  font-size: clamp(1.3rem, 2.9vw, 2.05rem);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.letter__closing span {
+  margin-left: 0.15em;
+  font-size: 0.9em;
+}
+
+.letter__rule {
+  align-self: center;
+  width: 4rem;
+  height: 1px;
+  margin-block: 0.2rem;
+  background: linear-gradient(90deg, transparent, var(--color-rose-dusty), transparent);
+}
+
+.letter__signature {
+  color: var(--color-ink-soft);
+  font-size: clamp(0.55rem, 1vw, 0.64rem);
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.letter__action {
+  transition: opacity 500ms var(--ease-soft), translate 500ms var(--ease-silk);
+}
+
+.section--letter.is-open .letter__action {
+  opacity: 0;
+  translate: 0 12px;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .section--letter.is-open {
+    padding-top: 13.5rem;
+  }
+
+  .letter__paper {
+    left: 3%;
+    right: 3%;
+    min-height: 21rem;
+  }
+}
+
+/* --- Section 05 · Farewell & best wishes --------------------------------- */
+
+.section--farewell {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  min-height: 100vh;
+  padding: clamp(7rem, 14vh, 10rem) var(--page-gutter) clamp(7rem, 14vh, 10rem);
+  overflow: hidden;
+  background: linear-gradient(180deg,
+    var(--color-blush-light) 0%,
+    var(--color-ivory) 42%,
+    var(--color-blush) 100%);
+}
+
+.farewell__light {
+  position: absolute;
+  left: 50%;
+  bottom: -36%;
+  width: min(100vw, 68rem);
+  aspect-ratio: 1;
+  z-index: -1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(255, 249, 244, 0.88) 0%,
+    rgba(235, 194, 209, 0.28) 44%,
+    rgba(232, 223, 240, 0.14) 66%,
+    transparent 76%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.farewell__sparkles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.farewell__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 58rem);
+  text-align: center;
+}
+
+.farewell__overline {
+  margin-bottom: clamp(1.4rem, 3vh, 2.2rem);
+  color: var(--color-ink-soft);
+  font-size: clamp(0.58rem, 1vw, 0.68rem);
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.farewell__overline span {
+  margin-inline: 0.4em;
+  color: var(--color-rose-dusty);
+}
+
+.farewell__figure {
+  width: clamp(6.5rem, 13vw, 8.5rem);
+  margin-bottom: clamp(1.8rem, 4vh, 2.8rem);
+}
+
+.farewell__art {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.farewell__title {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3.5vw, 3rem);
+  font-weight: 300;
+  line-height: 1.42;
+}
+
+.farewell__title em {
+  color: #A65E80;
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.farewell__stroke-line {
+  display: block;
+  width: clamp(5rem, 12vw, 8rem);
+  height: 1px;
+  margin-block: clamp(1.8rem, 4vh, 2.6rem);
+  background: linear-gradient(90deg, transparent, var(--color-rose-dusty), transparent);
+}
+
+.farewell__wish {
+  color: #A65E80;
+  font-family: var(--font-quote);
+  font-size: clamp(1.45rem, 3.8vw, 3rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.farewell__wish em {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.farewell__triplet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: clamp(1.6rem, 3.5vh, 2.4rem);
+}
+
+.farewell__triplet i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-rose-dusty);
+}
+
+.farewell__triplet i:nth-child(2) { opacity: 0.7; }
+.farewell__triplet i:nth-child(3) { opacity: 0.4; }
+
+.farewell__signature {
+  margin-top: 0.9rem;
+  color: var(--color-ink-soft);
+  font-size: clamp(0.55rem, 1vw, 0.62rem);
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.farewell__signature span {
+  margin-inline: 0.35em;
+  color: #A65E80;
+}
+
+.farewell__action {
+  margin-top: clamp(2.2rem, 5vh, 3.4rem);
+}
+
+.farewell__replay {
+  padding: 0.5rem 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--color-ink-soft);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: var(--color-line);
+  text-underline-offset: 4px;
+  transition: color var(--duration-fast) var(--ease-soft);
+}
+
+.farewell__replay:hover {
+  color: var(--color-ink);
+}
+
+.farewell__replay span {
+  display: inline-block;
+  margin-left: 0.45em;
+  transition: translate var(--duration-fast) var(--ease-silk);
+}
+
+.farewell__replay:hover span {
+  translate: 0 -3px;
+}
+
+@media (max-width: 600px) {
+  .farewell__title {
+    font-size: clamp(1.5rem, 6.2vw, 2.1rem);
+    line-height: 1.45;
+  }
+
+  .farewell__wish {
+    font-size: clamp(1.35rem, 6vw, 1.9rem);
+  }
+
+  .farewell__signature {
+    letter-spacing: 0.16em;
+  }
+}
+
+/* --- Automatic reel mode · scroll-free full-screen sections -------------- */
+
+html.is-reel-locked,
+html.is-reel-locked body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html.is-reel-locked .section:not(.section--welcome) {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100svh;
+  min-height: 100svh;
+  padding: calc(var(--chrome-height) + 0.75rem) var(--page-gutter) 5rem;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html.is-reel-locked .section.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 10;
+}
+
+/* Section 03 · Compact constellation */
+html.is-reel-locked .universe__spine {
+  display: none;
+}
+
+html.is-reel-locked .universe__halo {
+  width: min(50vw, 32rem);
+}
+
+html.is-reel-locked .universe__constellation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.2rem, 3.5vh, 2.6rem) clamp(1.8rem, 5vw, 4rem);
+  width: min(100%, 72rem);
+}
+
+html.is-reel-locked .universe__item,
+html.is-reel-locked .universe__item--reverse {
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(0.8rem, 2vw, 1.8rem);
+  text-align: left;
+}
+
+html.is-reel-locked .universe__figure {
+  flex: 0 0 auto;
+  width: clamp(5rem, 11vw, 9rem);
+}
+
+html.is-reel-locked .universe__copy {
+  max-width: none;
+}
+
+html.is-reel-locked .universe__label {
+  margin-bottom: 0.35rem;
+  font-size: 0.55rem;
+  letter-spacing: 0.24em;
+}
+
+html.is-reel-locked .universe__label span {
+  font-size: 1.05rem;
+}
+
+html.is-reel-locked .universe__phrase {
+  font-size: clamp(1.05rem, 1.9vw, 1.6rem);
+  line-height: 1.24;
+}
+
+/* Section 04 · Compact letter */
+html.is-reel-locked .letter__stage {
+  gap: clamp(0.8rem, 2vh, 1.6rem);
+}
+
+html.is-reel-locked .letter__envelope {
+  height: clamp(7rem, 15vh, 9rem);
+}
+
+html.is-reel-locked .letter__paper {
+  min-height: clamp(13rem, 30vh, 16rem);
+  padding: clamp(0.9rem, 2vw, 1.35rem);
+  gap: clamp(0.35rem, 0.9vh, 0.6rem);
+}
+
+html.is-reel-locked .section--letter.is-open .letter__paper {
+  translate: 0 -2%;
+}
+
+html.is-reel-locked .letter__salutation {
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+}
+
+html.is-reel-locked .letter__body {
+  font-size: clamp(1.05rem, 2vw, 1.45rem);
+}
+
+html.is-reel-locked .letter__closing {
+  font-size: clamp(1.05rem, 2.1vw, 1.5rem);
+}
+
+/* Section 05 · Compact farewell */
+html.is-reel-locked .farewell__overline {
+  margin-bottom: 0.7rem;
+}
+
+html.is-reel-locked .farewell__figure {
+  width: clamp(4rem, 8vw, 5.2rem);
+  margin-bottom: 0.6rem;
+}
+
+html.is-reel-locked .farewell__title {
+  font-size: clamp(1.3rem, 2.6vw, 2.2rem);
+  line-height: 1.26;
+}
+
+html.is-reel-locked .farewell__stroke-line {
+  margin-block: 0.9rem;
+}
+
+html.is-reel-locked .farewell__wish {
+  font-size: clamp(1.25rem, 3vw, 2.3rem);
+}
+
+html.is-reel-locked .farewell__triplet {
+  margin-top: 0.8rem;
+}
+
+html.is-reel-locked .farewell__action {
+  margin-top: 1rem;
+}
+
+@media (max-width: 600px) {
+  html.is-reel-locked .universe__constellation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.9rem, 2.5vh, 1.4rem) clamp(0.6rem, 3vw, 1rem);
+  }
+
+  html.is-reel-locked .universe__item,
+  html.is-reel-locked .universe__item--reverse {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.25rem;
+  }
+
+  html.is-reel-locked .universe__figure {
+    width: clamp(3.6rem, 14vw, 4.8rem);
+  }
+
+  html.is-reel-locked .universe__label {
+    font-size: 0.48rem;
+    letter-spacing: 0.16em;
+  }
+
+  html.is-reel-locked .universe__phrase {
+    font-size: clamp(0.82rem, 3.3vw, 1rem);
+  }
+
+  html.is-reel-locked .section--letter {
+    padding-top: 11rem;
+  }
+
+  html.is-reel-locked .farewell__title {
+    font-size: clamp(1.2rem, 5vw, 1.6rem);
+  }
+
+  html.is-reel-locked .farewell__wish {
+    font-size: clamp(1.2rem, 5vw, 1.6rem);
+  }
+}

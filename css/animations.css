@@ -1,0 +1,334 @@
+/* ==========================================================================
+   animations.css · Reveal choreography & keyframes
+   ========================================================================== */
+
+/* --- Reel mode · Cinematic crossfade between sections -------------------- */
+
+html.is-reel-locked .section:not(.section--welcome) {
+  scale: 1.018;
+  transition: opacity 1100ms var(--ease-silk),
+              visibility 1100ms,
+              scale 1500ms var(--ease-silk);
+}
+
+html.is-reel-locked .section.is-active {
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.is-reel-locked .section:not(.section--welcome) {
+    scale: 1;
+    transition: opacity 120ms linear, visibility 120ms linear;
+  }
+}
+
+[data-reveal] {
+  opacity: 0;
+  translate: 0 20px;
+  transition: opacity 950ms var(--ease-silk),
+              translate 950ms var(--ease-silk),
+              bottom var(--duration-medium) var(--ease-silk);
+  transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Editorial line-by-line typographic entrance */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  opacity: 1;
+  translate: none;
+}
+
+.line-mask__inner {
+  display: block;
+  translate: 0 110%;
+  transition: translate 1150ms var(--ease-silk);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.line-mask.is-revealed .line-mask__inner {
+  translate: 0 0;
+}
+
+/* Hairline stroke draws itself from the centre */
+.welcome__stroke[data-reveal] {
+  scale: 0 1;
+  opacity: 1;
+  translate: none;
+  transition: scale 900ms var(--ease-silk);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.welcome__stroke[data-reveal].is-revealed {
+  scale: 1 1;
+}
+
+@keyframes eq-bounce {
+  0%   { height: 22%; }
+  50%  { height: 100%; }
+  100% { height: 45%; }
+}
+
+@keyframes petal-drift {
+  0% {
+    opacity: 0;
+    translate: 0 -6vh;
+    rotate: -18deg;
+  }
+  14% {
+    opacity: 0.72;
+  }
+  50% {
+    translate: 4vw 46vh;
+    rotate: 18deg;
+  }
+  84% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    translate: -3vw 100vh;
+    rotate: -12deg;
+  }
+}
+
+/* --- Section 02 · Two-beat celebration choreography ---------------------- */
+
+.section--celebration [data-celebration-step] {
+  opacity: 0;
+  translate: 0 22px;
+  transition: opacity 1050ms var(--ease-silk),
+              translate 1050ms var(--ease-silk),
+              scale 950ms var(--ease-silk);
+  transition-delay: var(--step-delay, 0ms);
+}
+
+.section--celebration [data-celebration-step="1"] { --step-delay: 0ms; }
+.section--celebration [data-celebration-step="2"] { --step-delay: 380ms; }
+.section--celebration [data-celebration-step="3"] { --step-delay: 1850ms; }
+.section--celebration [data-celebration-step="3b"] { --step-delay: 2120ms; }
+.section--celebration [data-celebration-step="4"] { --step-delay: 2950ms; }
+.section--celebration [data-celebration-step="5"] { --step-delay: 3350ms; }
+
+.section--celebration.is-playing [data-celebration-step] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.section--celebration .line-mask[data-celebration-step] {
+  opacity: 1;
+  translate: none;
+}
+
+.section--celebration .line-mask__inner {
+  translate: 0 110%;
+  transition: translate 1150ms var(--ease-silk);
+  transition-delay: var(--step-delay, 0ms);
+}
+
+.section--celebration.is-playing .line-mask__inner {
+  translate: 0 0;
+}
+
+.section--celebration .celebration__flourish[data-celebration-step] {
+  opacity: 1;
+  translate: none;
+  scale: 0 1;
+}
+
+.section--celebration.is-playing .celebration__flourish[data-celebration-step] {
+  scale: 1 1;
+}
+
+/* --- Section 03 · Line-art draw-in & micro-motion ------------------------ */
+
+.universe__stroke,
+.farewell__stroke {
+  stroke: var(--color-ink-muted);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 440;
+  stroke-dashoffset: 440;
+  transition: stroke-dashoffset 1800ms var(--ease-silk);
+}
+
+.universe__stroke--soft,
+.farewell__stroke--soft {
+  stroke: var(--color-rose-dusty);
+  opacity: 0.7;
+}
+
+.universe__stroke--slow {
+  transition-duration: 2400ms;
+  transition-delay: 180ms;
+}
+
+.farewell__stroke {
+  stroke-width: 1.25;
+  transition-duration: 2200ms;
+  transition-delay: 260ms;
+}
+
+.universe__dot,
+.farewell__dot {
+  fill: var(--color-rose-dusty);
+  opacity: 0;
+  transition: opacity 700ms var(--ease-soft) 900ms;
+}
+
+.universe__dot--2 { transition-delay: 1080ms; }
+.universe__dot--3 { transition-delay: 1260ms; }
+
+.universe__item.is-revealed .universe__stroke,
+.farewell__figure.is-revealed .farewell__stroke {
+  stroke-dashoffset: 0;
+}
+
+.universe__item.is-revealed .universe__dot,
+.farewell__figure.is-revealed .farewell__dot {
+  opacity: 0.85;
+}
+
+.universe__item.is-revealed .universe__stroke--slow {
+  animation: art-sway 7s var(--ease-soft) 2.6s infinite alternate;
+}
+
+/* --- Section 04 · Letter opening & progressive reading ------------------- */
+
+.letter__paper {
+  opacity: 0;
+  translate: 0 1.5rem;
+  transition: opacity 700ms var(--ease-silk),
+              translate 1300ms var(--ease-silk);
+}
+
+.section--letter.is-open .letter__paper {
+  opacity: 1;
+  translate: 0 -15%;
+}
+
+.letter__line {
+  opacity: 0;
+  translate: 0 14px;
+  transition: opacity 900ms var(--ease-silk),
+              translate 900ms var(--ease-silk);
+  transition-delay: var(--line-delay, 0ms);
+}
+
+.section--letter [data-letter-line="1"] { --line-delay: 800ms; }
+.section--letter [data-letter-line="2"] { --line-delay: 1300ms; }
+.section--letter [data-letter-line="3"] { --line-delay: 1900ms; }
+.section--letter [data-letter-line="4"] { --line-delay: 2450ms; }
+.section--letter [data-letter-line="5"] { --line-delay: 2900ms; }
+.section--letter [data-letter-line="6"] { --line-delay: 3150ms; }
+
+/* In the automatic reel the letter opens itself, so the reading starts sooner. */
+html.is-reel-locked .section--letter [data-letter-line="1"] { --line-delay: 350ms; }
+html.is-reel-locked .section--letter [data-letter-line="2"] { --line-delay: 750ms; }
+html.is-reel-locked .section--letter [data-letter-line="3"] { --line-delay: 1200ms; }
+html.is-reel-locked .section--letter [data-letter-line="4"] { --line-delay: 1650ms; }
+html.is-reel-locked .section--letter [data-letter-line="5"] { --line-delay: 2000ms; }
+html.is-reel-locked .section--letter [data-letter-line="6"] { --line-delay: 2250ms; }
+
+.section--letter.is-open .letter__line {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@keyframes art-sway {
+  from { translate: 0 0; }
+  to   { translate: 0 -2px; }
+}
+
+@keyframes ribbon-fall {
+  0%   { opacity: 0; translate: 0 -4vh; rotate: -22deg; }
+  10%  { opacity: 0.8; }
+  75%  { opacity: 0.65; }
+  100% { opacity: 0; translate: 6vw 118vh; rotate: 26deg; }
+}
+
+/* --- Section 05 · Delicate sparkles -------------------------------------- */
+
+.farewell__sparkle path {
+  fill: var(--color-rose-dusty);
+  opacity: 0;
+  animation: sparkle-twinkle 4.6s var(--ease-soft) var(--sparkle-delay, 0s) infinite;
+}
+
+@keyframes sparkle-twinkle {
+  0%, 100% { opacity: 0; scale: 0.5; }
+  40%      { opacity: 0.75; scale: 1; }
+  65%      { opacity: 0.25; scale: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  .line-mask__inner,
+  .welcome__stroke[data-reveal],
+  .section--celebration [data-celebration-step],
+  .section--celebration .celebration__flourish[data-celebration-step] {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: 1 !important;
+  }
+
+  .universe__stroke,
+  .universe__item.is-revealed .universe__stroke,
+  .farewell__stroke,
+  .farewell__figure.is-revealed .farewell__stroke {
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+
+  .universe__dot,
+  .universe__item.is-revealed .universe__dot,
+  .farewell__dot,
+  .farewell__figure.is-revealed .farewell__dot {
+    opacity: 0.85 !important;
+  }
+
+  .farewell__sparkle path {
+    opacity: 0.55 !important;
+    animation: none !important;
+  }
+
+  .letter__paper,
+  .section--letter.is-open .letter__paper {
+    opacity: 1 !important;
+    translate: 0 -15% !important;
+    transition: none !important;
+  }
+
+  html.is-reel-locked .section--letter.is-open .letter__paper {
+    translate: 0 -2% !important;
+  }
+
+  .letter__line,
+  .section--letter.is-open .letter__line {
+    opacity: 1 !important;
+    translate: none !important;
+    transition: none !important;
+  }
+
+  .letter__flap,
+  .section--letter.is-open .letter__flap {
+    transform: none !important;
+    z-index: 1 !important;
+  }
+
+  .letter__seal {
+    display: none;
+  }
+
+  .decor-petal,
+  .celebration__ribbon {
+    display: none;
+  }
+}
